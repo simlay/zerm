@@ -1,12 +1,12 @@
 {% extends "index.html" %}
 
-{% block header %}
+{% block title %}
     <title>{{ page.title }} | elias </title>
-{% endblock header %}
+{% endblock title %}
 
-{% block content %}
+{% block main %}
     <article>
         <h1>{{ page.title }}</h1>
         {{ page.content | safe }}
     </article>
-{% endblock content %}
+{% endblock main %}

@@ -1,8 +1,8 @@
-{% macro section_meta(section, author) %}
+{%- component section_meta(section, author, @config) -%}
     <div class="post-meta">
         <span class="post-date">
 
-            {%- if section.extra["date"] -%}
+            {%- if "date" in section.extra -%}
                 {{ section.extra["date"] | date(format="%Y.%m.%d") }}
                 {# end of section.date if-check #}
             {%- endif -%}
@@ -10,14 +10,14 @@
 
         <span class="post-author">
             {%- if author -%}
-                {{ utils::author(page=section) }}
+                {{ <author page={section} config={config} /> }}
             {%- endif -%}
         </span>
     </div>
-{% endmacro section_meta %}
+{%- endcomponent -%}
 
-{% macro langs(page) %}
-    {% if page.translations | length > 1 %}
+{%- component langs(page) -%}
+    {% if "translations" in page and page.translations | length > 1 %}
     <div class="post-langs" style="opacity: .5;">
       <span>Translations: </span>{# TODO translate the span content too #}
       {% for translated in page.translations %}
@@ -25,17 +25,17 @@
       {% endfor %}
     </div>
     {% endif %}
-{% endmacro langs %}
+{%- endcomponent -%}
 
-{% macro meta(page, author) %}
+{%- component meta(page, author, @config) -%}
     <div class="post-meta">
         <span class="post-date">
-            {%- if page.date -%}
+            {%- if "date" in page -%}
                 {{ page.date | date(format="%Y.%m.%d") }}
                 {# end of page.date if-check #}
             {%- endif -%}
 
-            {%- if page.updated -%}
+            {%- if "updated" in page and page.updated -%}
                 [Updated: {{ page.updated | date(format="%Y.%m.%d") }}]
                 {# end of page.updated if-check #}
             {%- endif -%}
@@ -43,43 +43,41 @@
 
         <span class="post-author">
             {%- if author -%}
-                {{ utils::author(page=page) }}
+                {{ <author page={page} config={config} /> }}
             {%- endif -%}
         </span>
 
-        {{  posts::taxonomies(taxonomy=page.taxonomies,
-            disp_cat=config.extra.show_categories,
-            disp_tag=config.extra.show_tags) }}
+        {{  <taxonomies taxonomy={page.taxonomies} disp_cat={config.extra.show_categories} disp_tag={config.extra.show_tags} /> }}
     </div>
-{% endmacro meta %}
+{%- endcomponent -%}
 
-{% macro taxonomies(taxonomy, disp_cat, disp_tag) %}
+{%- component taxonomies(taxonomy, disp_cat, disp_tag) -%}
 
     {% if disp_cat and disp_tag -%}
         {% if taxonomy.categories -%}
-            {{ posts::categories(categories=taxonomy.categories) }}
+            {{ <categories categories={taxonomy.categories} /> }}
             {# end if-check for categories #}
         {%- endif -%}
 
         {% if taxonomy.tags -%}
-            {{ posts::tags(tags=taxonomy.tags) }}
+            {{ <tags tags={taxonomy.tags} /> }}
             {# end if-check for tags #}
         {% endif -%}
     {% elif disp_cat -%}
         {% if taxonomy.categories-%}
-            {{ posts::categories(categories=taxonomy.categories) }}
+            {{ <categories categories={taxonomy.categories} /> }}
             {# end if-check for categories #}
         {% endif -%}
     {% elif disp_tag -%}
         {% if taxonomy.tags -%}
-            {{ posts::tags(tags=taxonomy.tags) }}
+            {{ <tags tags={taxonomy.tags} /> }}
             {# end if-check for tags #}
         {% endif -%}
         {# end if-check for BOTH disp bools #}
     {% endif -%}
-{% endmacro taxonomies %}
+{%- endcomponent -%}
 
-{% macro categories(categories) %}
+{%- component categories(categories) -%}
     :: {
     {%- for cat in categories -%}
         {%- if loop.last -%}
@@ -89,12 +87,12 @@
             {# end of if-check for whether last item or not #}
         {%- endif -%}
     {%- endfor -%}} {# <--- NOTE: OPEN CURLY BRACE #}
-{% endmacro categories %}
+{%- endcomponent -%}
 
-{% macro tags(tags) %}
+{%- component tags(tags) -%}
     ::
     {% for tag in tags -%}
         #<a href="{{get_taxonomy_url(kind="tags", name=tag )}}">{{ tag }}</a>
         {# end of tags for-loop #}
     {% endfor -%}
-{% endmacro tags %}
+{%- endcomponent -%}

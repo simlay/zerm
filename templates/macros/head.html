@@ -1,17 +1,9 @@
-{#- TODO:
-    - [x] add rss
-    - [x] favicons
-    - [x] media preview
-    - [ ] twitter
-    - [ ] maybe google adsense
-    -#}
-    
-{% macro fonts() %}
+{%- component fonts() -%}
     <link rel="preload" href="{{ get_url(path="/assets/fonts/FiraCode-Regular.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="preload" href="{{ get_url(path="/assets/fonts/FiraCode-Bold.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
-{% endmacro fonts %}
+{%- endcomponent -%}
 
-{% macro styling() %}
+{%- component styling(@config) -%}
     <link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
     {% if config.extra.theme_color != "orange" -%}
         {% set color = "color/" ~ config.extra.theme_color ~ ".css" -%}
@@ -19,60 +11,62 @@
     {%- else -%}
         <link rel="stylesheet" href=" {{ get_url(path="color/orange.css", cachebust=true) }}">
     {% endif %}
-    {%- if config.extra.custom_css is defined -%}
+    {%- if "custom_css" in config.extra -%}
         <link rel="stylesheet" href="{{ get_url(path="custom.css", cachebust=true) }}">
     {% endif %}
-{% endmacro styling %}
+{%- endcomponent -%}
 
-{% macro favicon() %}
-    {%- if config.extra.favicon is defined -%}
-        <link rel="shortcut icon" href="{{ get_url(path=config.extra.favicon) }}" type="image/x-icon" />
+{%- component favicon(@config) -%}
+    {%- if "favicon" in config.extra -%}
+        {%- if config.extra.favicon == "icon.svg" -%}
+            <link rel="shortcut icon" type="image/png" href="{{ get_url(path="favicon.ico") }}">
+        {%- else -%}
+            <link rel="shortcut icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}">
+        {%- endif -%}
+    {%- else -%}
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path="apple-touch-icon.png") }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path="favicon-32x32.png") }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path="favicon-16x16.png") }}">
     {%- endif -%}
-{% endmacro favicon %}
+{%- endcomponent -%}
 
-{% macro rss() %}
+{%- component rss(@config) -%}
     {%- if config.generate_feed -%}
-        <link rel="alternate" type={% if config.feed_filename == "atom.xml" %}"application/atom+xml"{% else %}"application/rss+xml"{% endif %} title="{{ config.title }} RSS" href="{{ get_url(path=config.feed_filename) }}">
+        <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path=config.feed_filename) | safe }}">
     {%- endif -%}
-{% endmacro rss %}
+{%- endcomponent -%}
 
-{% macro general_meta() %}
+{%- component general_meta(@config, page=none) -%}
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    {%- if page.title -%}
+    {%- if page and page.title -%}
         <meta name="description" content="{{ config.description }} {{ page.title }} {{ page.description }}"/>
     {%- else -%}
         <meta name="description" content="{{ config.description }}"/>
     {%- endif -%}
 
-    {%- if page.taxonomies.tags or page.taxonomies.categories -%}
-        <meta name="keywords" content="
-        {%- if page.taxonomies.categories -%}
+    {%- if page -%}
+        {%- if page.taxonomies.tags or page.taxonomies.categories -%}
+            <meta name="keywords" content=""/>
             {%- for cat in page.taxonomies.categories -%}
-                    {{ cat }}, {% endfor -%}
-        {%- endif -%}
-
-        {%- if page.taxonomies.tags -%}
+                <meta name="keywords" content="{{ cat }}"/>
+            {%- endfor -%}
             {%- for tag in page.taxonomies.tags -%}
-                {%- if loop.last -%}
-                    {{ tag }}
-                {%- else -%}
-                    {{ tag }}, {% endif -%}
+                <meta name="keywords" content="{{ tag }}"/>
             {%- endfor -%}
         {%- endif -%}
-        " />
     {%- endif -%}
-{% endmacro general_meta %}
+{%- endcomponent -%}
 
-{% macro katex() %}
-{% if config.extra.enable_katex %}
-  <link rel="stylesheet" href="{{ get_url(path="assets/katex/katex.min.css") }}">
+{%- component katex(@config) -%}
+    {% if "enable_katex" in config.extra %}
+        <link rel="stylesheet" href="{{ get_url(path="assets/katex/katex.min.css") }}">
 
-  <script defer type="text/javascript" src="{{ get_url(path="assets/katex/katex.min.js") | safe }}"></script>
-  <script defer type="text/javascript" src="{{ get_url(path="assets/katex/mathtex-script-type.min.js") | safe }}"></script>
+        <script defer type="text/javascript" src="{{ get_url(path="assets/katex/katex.min.js") | safe }}"></script>
+        <script defer type="text/javascript" src="{{ get_url(path="assets/katex/mathtex-script-type.min.js") | safe }}"></script>
 
-  <script defer src="{{ get_url(path="assets/katex/auto-render.min.js") | safe }}"
-    onload="renderMathInElement(document.body, {
+        <script defer src="{{ get_url(path="assets/katex/auto-render.min.js") | safe }}"
+            onload="renderMathInElement(document.body, {
 				delimiters: [
 					{left: '$$', right: '$$', display: true},
 					{left: '$', right: '$', display: false},
@@ -80,5 +74,5 @@
 					{left: '\\[', right: '\\]', display: true}
 				]
 			});"></script>
-{% endif %}
-{% endmacro katek %}
+    {% endif %}
+{%- endcomponent -%}

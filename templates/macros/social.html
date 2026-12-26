@@ -1,34 +1,34 @@
-{% macro og_preview() %}
-    <meta property="og:title" content="{{ social::og_title() }}" />
+{%- component og_preview(@config, current_url=none, section=none, page=none) -%}
+    <meta property="og:title" content="{{ <og_title section={section} page={page} /> }}" />
     <meta property="og:type" content="website"/>
     {%- if current_url -%}
         <meta property="og:url" content="{{ current_url }}"/>
     {%- endif -%}
-    <meta property="og:description" content="{{ social::og_description() }}"/>
-    {%- if config.extra.og_preview_img -%}
+    <meta property="og:description" content="{{ <og_description section={section} page={page} /> }}"/>
+    {%- if "og_preview_img" in config.extra -%}
         <meta property="og:image" content="{{ get_url(path=config.extra.og_preview_img) }}"/>
     {%- endif -%}
-{% endmacro og_preview %}
+{%- endcomponent -%}
 
-{% macro og_description() %}
+{%- component og_description(@config, section=none, page=none) -%}
     {%- if section -%}
-        {%-  if section.description -%}
+        {%-  if "description" in section -%}
             {{ section.description }}
         {%- else -%}
             {{ config.description }}
         {%- endif -%}
     {%- elif page -%}
-        {%- if page.summary | string -%}
+        {%- if "summary" in page and page.summary -%}
             {{ page.summary | striptags | truncate(length=200) }}
-        {%- elif page.description -%}
+        {%- elif "description" in page -%}
             {{ page.description }}
         {%- else -%}
             {{ config.description }}
         {%- endif -%}
     {%- endif -%}
-{% endmacro og_description %}
+{%- endcomponent -%}
 
-{% macro og_title() -%}
+{%- component og_title(@config, section=none, page=none) -%}
     {{ config.title }} -&nbsp;
     {%- if section -%}
         {%- if section.title -%}
@@ -43,4 +43,4 @@
             {{ config.description }}
         {%- endif -%}
     {%- endif -%}
-{% endmacro og_title %}
+{%- endcomponent -%}

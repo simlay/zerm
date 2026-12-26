@@ -1,7 +1,7 @@
-{%- macro logo() -%}
-<a href="{%- if config.extra.logo_home_link -%}{{ config.extra.logo_home_link }}{%- else -%}{{ config.base_url }}{%- endif -%}">
+{%- component logo(@config) -%}
+<a href="{%- if "logo_home_link" in config.extra -%}{{ config.extra.logo_home_link }}{%- else -%}{{ config.base_url }}{%- endif -%}">
     <div class="logo">
         {{config.extra.logo_text | default(value="Terminal") }}
     </div>
 </a>
-{%- endmacro logo -%}
+{%- endcomponent -%}

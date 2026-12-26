@@ -1,8 +1,8 @@
-{% macro author(page) %}
+{%- component author(@config, page) -%}
     ::
-    {% if page.extra.author -%}
+    {% if "author" in page.extra -%}
         {{ page.extra.author }}
     {%- else -%}    
         {{ config.extra.author }}
     {%- endif -%}
-{%- endmacro author-%}
+{%- endcomponent -%}

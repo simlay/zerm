@@ -8,5 +8,5 @@
 
 Sorry, this page doesn't exist.
 
-Go back&nbsp<a href="{%- if config.extra.logo_home_link -%}{{ config.extra.logo_home_link }}{%- else -%}{{ config.base_url }}{%- endif -%}">home?</a>
+Go back&nbsp<a href="{%- if "logo_home_link" in config.extra -%}{{ config.extra.logo_home_link }}{%- else -%}{{ config.base_url }}{%- endif -%}">home?</a>
 {%- endblock main -%}

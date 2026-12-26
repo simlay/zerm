@@ -1,17 +1,3 @@
-{% import "macros/head.html" as head -%}
-{% import "macros/logo.html" as logo -%}
-{% import "macros/header.html" as header -%}
-{% import "macros/extended_header.html" as extended_header -%}
-{% import "macros/lists.html" as lists -%}
-{% import "macros/posts.html" as posts -%}
-{% import "macros/social.html" as social -%}
-{% import "macros/utils.html" as utils -%}
-{% import "macros/menu.html" as menu -%}
-{% import "macros/pagination.html" as pagination -%}
-{% import "macros/footer.html" as footer -%}
-{% import "macros/extended_footer.html" as extended_footer -%}
-{% import "macros/comments.html" as comments -%}
-
 <!DOCTYPE html>
 <html lang="{{ lang }}">
     <head>
@@ -20,27 +6,27 @@
         {%- endblock title -%}
 
         {%- block general_meta -%}
-            {{ head::general_meta() }}
+            {{ <general_meta /> }}
         {%- endblock general_meta -%}
 
         {%- block og_preview -%}
-            {{ social::og_preview() }}
+            {{ <og_preview /> }}
         {%- endblock og_preview -%}
 
         {%- block fonts -%}
-            {{ head::fonts() }}
+            {{ <fonts /> }}
         {%- endblock fonts -%}
 
         {%- block css -%}
-            {{ head::styling() }}
+            {{ <styling /> }}
         {%- endblock css -%}
 
         {%- block favicon -%}
-            {{ head::favicon() }}
+            {{ <favicon /> }}
         {%- endblock favicon -%}
 
         {%- block rss -%}
-            {{ head::rss() }}
+            {{ <rss /> }}
         {%- endblock rss -%}
 
         {%- block math -%}
@@ -60,9 +46,9 @@
         "container center" when only center == True
         "container" when both false.
         #}
-        {%- if config.extra.full_width -%}
+        {%- if "full_width" in config.extra -%}
             {%- set container = "container full" -%}
-        {%- elif config.extra.center -%}
+        {%- elif "center" in config.extra -%}
             {%- set container = "container center" -%}
         {%- else -%}
             {%- set container = "container" -%}
@@ -70,11 +56,11 @@
 
         <div class="{{ container }}">
             {%- block header -%}
-                {{ header::header() }}
+                {{ <header /> }}
             {%- endblock header -%}
             <div class="content">
                 {%-  block main -%}
-                    {{ lists::list_pages() }}
+                    {{ <list_pages paginator={paginator} /> }}
                 {%- endblock main -%}
             </div>
             {#-
@@ -83,21 +69,21 @@
             div.
             -#}
             {%- block pagination -%}
-                {{ pagination::paginate() }}
+                {{ <paginate paginator={paginator} /> }}
             {%- endblock pagination -%}
 
             {%- block footer -%}
                 <footer class="footer">
                     <div class="footer__inner">
                         {%- block copyright -%}
-                            {{ footer::copyright() }}
+                            {{ <copyright /> }}
                         {%- endblock copyright -%}
 
                         {%- block script -%}
-                            {{ footer::script() }}
+                            {{ <script /> }}
                         {%- endblock script -%}
                     </div>
-                    {{ extended_footer::extended_footer() }}
+                    {{ <extended_footer /> }}
                 </footer>
             {%- endblock footer -%}
         </div>
@@ -108,7 +94,7 @@
         <a rel="me" href="{{config.extra.mastodon_url}}" />
         {%- endif -%}
 
-        {% if config.extra.simlay_analytics -%}
+        {% if "simlay_analytics" in config.extra -%}
             <script type="text/javascript" src="https://simlay-web-tools.fly.dev/static/tracker-client.js"></script>
             <script type="text/javascript">new Tracker("{{ config.extra.simlay_analytics }}"); </script>
         {%- endif -%}

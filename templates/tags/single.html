@@ -1,4 +1,8 @@
 {%- extends "index.html"-%}
+{%- block og_preview -%}
+    {{ <og_preview current_url={current_url} /> }}
+{%- endblock og_preview -%}
+
 {%- block main-%}
     <div class="post">
         <h1 class="post-title">
